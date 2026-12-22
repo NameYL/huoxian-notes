@@ -1,0 +1,157 @@
+/* Markdown preview enhancements for 期末考试复习 (works with VSCode built-in preview) */
+
+body {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 44px 80px;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: var(--markdown-line-height, 1.8);
+  word-break: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.35;
+  scroll-margin-top: 20px;
+}
+
+h1 {
+  padding-bottom: 0.35em;
+  border-bottom: 3px solid rgba(47, 111, 178, 0.45);
+  letter-spacing: 0.01em;
+}
+
+h2 {
+  margin-top: 1.8em;
+  padding-left: 0.55em;
+  border-left: 5px solid var(--vscode-textLink-foreground, #2f6fb2);
+}
+
+h3 {
+  margin-top: 1.35em;
+  color: var(--vscode-textLink-foreground, #245a8d);
+}
+
+h4 {
+  color: var(--vscode-descriptionForeground, #555);
+}
+
+p,
+li {
+  line-height: inherit;
+}
+
+li {
+  margin: 0.22em 0;
+}
+
+hr {
+  margin: 2.2em 0;
+  border: 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+blockquote {
+  margin: 1em 0;
+  padding: 0.7em 1em;
+  border-left: 4px solid rgba(47, 111, 178, 0.55);
+  border-radius: 0 6px 6px 0;
+  background: rgba(128, 128, 128, 0.08);
+}
+
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+table {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+  margin: 1em 0 1.4em;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 0.96em;
+  line-height: 1.6;
+}
+
+th,
+td {
+  padding: 7px 11px;
+  border: 1px solid rgba(128, 128, 128, 0.32);
+  vertical-align: top;
+  text-align: left;
+}
+
+thead th {
+  background: rgba(47, 111, 178, 0.12);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(128, 128, 128, 0.065);
+}
+
+tbody tr:hover {
+  background: rgba(47, 111, 178, 0.08);
+}
+
+code {
+  padding: 0.12em 0.38em;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.14);
+  font-size: 0.92em;
+}
+
+pre code {
+  display: block;
+  padding: 12px 14px;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+a {
+  color: var(--vscode-textLink-foreground, #2f6fb2);
+}
+
+img {
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+mark {
+  padding: 0.08em 0.25em;
+  border-radius: 3px;
+  background: rgba(255, 200, 60, 0.35);
+}
+
+/* 长表格在窄窗口下可以横向滚动 */
+.md-table-wrap,
+table {
+  overflow-x: auto;
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+    font-size: 11pt;
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+
+  table,
+  blockquote,
+  pre {
+    page-break-inside: avoid;
+  }
+}
