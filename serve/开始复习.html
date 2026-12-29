@@ -38,6 +38,19 @@ dialog .pin{display:flex;align-items:center;justify-content:space-between;gap:10
  .book-hit{padding:12px}.book-hit .row{gap:4px}
 }
 #mode{color:var(--deep);font-weight:600}
+.counts span{white-space:nowrap}
+.counts span+span::before{content:'　·　'}
+@media(max-width:620px){
+ .counts{display:flex;flex-wrap:wrap;gap:0 .9em;font-size:clamp(13px,3.7vw,15px)}
+ .counts span+span::before{content:none}
+ .hero+.section{gap:6px}
+}
+@media(max-width:375px){
+ .hero{padding-inline:16px}
+ .hero+.section .space{display:none}
+ .hero+.section h2{width:100%}
+ .hero+.section button{flex:1;padding-inline:4px}
+}
 @media(max-width:360px){.wrap{padding-inline:10px;gap:3px}.wrap button{padding-inline:6px}.wrap .brand{padding-inline:0;letter-spacing:0}.wrap .logo{margin-right:5px}}
 </style><header><div class="wrap"><button class="brand" onclick="go(-1)"><span class="logo">F</span>火线笔记</button><small id="edition"><span>期末复习　/　</span><b id="mode"></b></small><div class="space"></div><button class="flat" onclick="go(-1,'搜索')">全科搜索</button><button id="theme" onclick="toggleTheme()">夜间</button></div></header><main><div id="app"></div><footer><p id="status">学习记录只保存在当前浏览器。移动网页、更换浏览器或清理缓存前，请导出进度。</p><div class="row"><button onclick="backup()">导出进度</button><button onclick="document.querySelector('#file').click()">导入进度</button><input type="file" id="file" accept=".json" hidden onchange="restore(this)"><button class="flat" onclick="window.scrollTo(0,0)">返回顶部 ↑</button></div></footer></main>
 <dialog id="transcript" aria-labelledby="transcript-title"><div class="pin"><b id="transcript-title">末课重点清单（题型已更正）</b><button onclick="$('#transcript').close()">关闭</button></div><div id="lines"></div></dialog>
@@ -185,7 +198,7 @@ function focusPage(d){
  <small>不计时。多选全对得分，主观题可按要点自评给分。分数仅供自测。</small></div>`:''}</section>`;
 }
 function go(i,t='精读',j=-1){if(run&&!run.over&&!confirm('离开本次练习？尚未提交的答案不会保存。'))return;idx=i;tab=t;chapter=j;filter='全部';query='';run=null;fold=false;if(i>=0){st.last=i;save()}render();window.scrollTo(0,0)}
-function home(){let m=mastered(cards),last=db[st.last]?st.last:0;return `<section class="hero"><div><div class="eyebrow">FIRE SCIENCE　 /　 ${db.length} 科复习</div><h1>今天，先攻下一章。</h1><p>${cards.length} 张知识卡　·　${bank.length} 道练习题　·　${bad(bank).length} 道待重练</p>${btn('学习 '+db[last].name+' →',`go(${last})`)}</div><div class="ring" style="--r:${pct(m,cards.length)}%"><div><b>${pct(m,cards.length)}%</b>已掌握 ${m} 张</div></div></section><div class="row section"><h2>我的课程</h2><span class="space"></span>${btn('课件检索',"go(-1,'课件')")}${btn('全部收藏',"go(-1,'收藏')")}${btn('错题本 '+bad(bank).length,"go(-1,'错题本')")}</div><div class="grid">${db.map((d,i)=>{let a=select(cards,i,-1),m=mastered(a);return `<button class="course" onclick="go(${i})"><div class="row"><span class="num">${num(i)}</span><span class="space"></span><span class="tag">${d.chapters.length} 个单元</span></div><h2>${d.name}</h2><div class="muted">${d.line}</div><div class="track"><i style="width:${pct(m,a.length)}%"></i></div><div class="row"><small>掌握 ${m}/${a.length}　·　${select(bank,i,-1).length} 题</small><span class="space"></span>↗</div></button>`}).join('')}</div><div class="box section"><h3>怎样用这套笔记？</h3>先在「精读」里看条件和出处，再用「背诵」遮住答案，最后到「练习」里选题。临考可切到「一小时」。<br><span class="tag">课件归纳</span> 按课件原意整理，助记、推导和自拟题用于辅助学习。消防法规的名词、简答范围来自末课转写，答法为复习整理。<span class="tag">复习建议</span> 不等于老师划重点。各科「核查」列出旧稿差异、资料缺口与疑点。<p class="muted">P 指文件物理页序。点出处可直接跳到 PDF 对应页。「课件」可查原文或输入页码，演示文稿原件也在那里。${online?'若阅读器未自动跳页，请输入标注的页码。':'移动时请保留现有目录结构。'}涉及法规、设计参数时按课程材料复习，不作为现行法律或工程依据。</p></div>`}
+function home(){let m=mastered(cards),last=db[st.last]?st.last:0;return `<section class="hero"><div><div class="eyebrow">FIRE SCIENCE　 /　 ${db.length} 科复习</div><h1>今天，先攻下一章。</h1><p class="counts"><span>${cards.length} 张知识卡</span><span>${bank.length} 道练习题</span><span>${bad(bank).length} 道待重练</span></p>${btn('学习 '+db[last].name+' →',`go(${last})`)}</div><div class="ring" style="--r:${pct(m,cards.length)}%"><div><b>${pct(m,cards.length)}%</b>已掌握 ${m} 张</div></div></section><div class="row section"><h2>我的课程</h2><span class="space"></span>${btn('课件检索',"go(-1,'课件')")}${btn('全部收藏',"go(-1,'收藏')")}${btn('错题本 '+bad(bank).length,"go(-1,'错题本')")}</div><div class="grid">${db.map((d,i)=>{let a=select(cards,i,-1),m=mastered(a);return `<button class="course" onclick="go(${i})"><div class="row"><span class="num">${num(i)}</span><span class="space"></span><span class="tag">${d.chapters.length} 个单元</span></div><h2>${d.name}</h2><div class="muted">${d.line}</div><div class="track"><i style="width:${pct(m,a.length)}%"></i></div><div class="row"><small>掌握 ${m}/${a.length}　·　${select(bank,i,-1).length} 题</small><span class="space"></span>↗</div></button>`}).join('')}</div><div class="box section"><h3>怎样用这套笔记？</h3>先在「精读」里看条件和出处，再用「背诵」遮住答案，最后到「练习」里选题。临考可切到「一小时」。<br><span class="tag">课件归纳</span> 按课件原意整理，助记、推导和自拟题用于辅助学习。消防法规的名词、简答范围来自末课转写，答法为复习整理。<span class="tag">复习建议</span> 不等于老师划重点。各科「核查」列出旧稿差异、资料缺口与疑点。<p class="muted">P 指文件物理页序。点出处可直接跳到 PDF 对应页。「课件」可查原文或输入页码，演示文稿原件也在那里。${online?'若阅读器未自动跳页，请输入标注的页码。':'移动时请保留现有目录结构。'}涉及法规、设计参数时按课程材料复习，不作为现行法律或工程依据。</p></div>`}
 function switchSubject(i){
  const v=$('#book-query')?.value;
  if(tab!=='课件')return go(i);
