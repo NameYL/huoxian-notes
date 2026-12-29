@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>火线笔记 · 期末复习</title>
+  <meta name="description" content="六门消防专业课的知识卡、背诵、练习与课件检索。">
+  <style>body{background:#f6f5ee;color:#1d3332;font:16px/1.8 system-ui,sans-serif;text-align:center;padding:12vh 16px}a{color:#145b4c}</style>
+</head>
+<body>
+  <p><a id="start" href="./serve/开始复习.html">打开火线笔记 →</a></p>
+  <noscript>请启用 JavaScript 后使用背诵、检索和练习功能。</noscript>
+  <script>
+    // Keep course and PDF bookmarks when opening the project root.
+    const page = new URL(document.getElementById('start').href);
+    page.search = location.search;
+    page.hash = location.hash;
+    location.replace(page.href);
+  </script>
+</body>
+</html>
