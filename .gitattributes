@@ -7,3 +7,6 @@
 *.jpeg binary
 *.gif binary
 *.zip binary
+
+# Mozilla PDF.js distribution
+serve/pdfjs/** linguist-vendored

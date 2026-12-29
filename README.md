@@ -12,7 +12,9 @@
 
 手机、平板或电脑打开 **[火线笔记](https://nameyl.github.io/huoxian-notes/)**，选一门课就能开始。无需注册、安装或下载完整包。想看要点选「精读」，遮住答案自测选「背诵」，刷题选「练习」。
 
-点 [课件检索](https://nameyl.github.io/huoxian-notes/#pdf) 搜关键词，打开结果就能查看对应的 PDF。课件按需加载，手机阅读器如果没有自动跳页，可以手动输入结果标注的页码。
+点 [课件检索](https://nameyl.github.io/huoxian-notes/#pdf) 搜关键词，打开结果就能查看对应的 PDF。手机和平板可在页面内翻页、跳页、放大，关闭后回到原来的搜索结果。需要用系统阅读器查看时，点「原 PDF」。
+
+课件按需加载。移动端预览用的 [PDF.js](serve/pdfjs/NOTICE.md) 随网站一起提供，打开课件时才加载。
 
 ## 离线使用
 
